@@ -1,16 +1,9 @@
-# syntax=docker/dockerfile:1
-
-# install python
-FROM python:3.9-slim-buster
-USER root
-
-ENV TOKEN = ""
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 
 WORKDIR /pampbot
-
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN python -m pip install --no-cache-dir --upgrade pip==26.3 \
+    && python -m pip install --no-cache-dir -r requirements.txt
 
 COPY pampbot.py .
-
-CMD ["python3", "-u","./pampbot.py"]
+CMD ["python3", "-u", "./pampbot.py"]

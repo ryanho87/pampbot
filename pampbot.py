@@ -7,7 +7,9 @@ TOKEN = os.environ.get('TOKEN')
 PAMP_URL='https://cdn.discordapp.com/attachments/801133693946953730/929866107953741824/PAMP.gif'
 OPENSEA_BASE_URL='https://api.opensea.io/api/v1/'
 
-bot = commands.Bot(command_prefix="!")
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
 async def on_ready():
